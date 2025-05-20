@@ -36,24 +36,26 @@ const BannerSlider = () => {
   };
 
   return (
-    <Slider {...settings}>
-      {slides.map((slide, index) => (
-        <div key={index} className="relative">
-          <img
-            src={slide.image}
-            alt={slide.title}
-            className="w-full h-[560px] object-cover"
-          />
-          <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col items-center justify-center text-white">
-            <h2 className="text-2xl font-bold">{slide.title}</h2>
-            <p className="mt-2">{slide.description}</p>
-            <button className="mt-4 px-4 py-2 bg-green-600 rounded">
-              {slide.buttonText}
-            </button>
+    <div className="overflow-hidden max-w-full mt-12">
+      <Slider {...settings}>
+        {slides.map((slide, index) => (
+          <div key={index} className="relative">
+            <img
+              src={slide.image}
+              alt={slide.title}
+              className="w-full h-[560px] object-cover"
+            />
+            <div className="absolute inset-0 bg-black bg-opacity-50 flex flex-col items-center justify-center text-white">
+              <h2 className="text-2xl text-center px-2 font-bold">{slide.title}</h2>
+              <p className="mt-2  text-center px-2">{slide.description}</p>
+              <button className="mt-4 px-4 py-2 bg-green-600 rounded">
+                {slide.buttonText}
+              </button>
+            </div>
           </div>
-        </div>
-      ))}
-    </Slider>
+        ))}
+      </Slider>
+    </div>
   );
 };
 

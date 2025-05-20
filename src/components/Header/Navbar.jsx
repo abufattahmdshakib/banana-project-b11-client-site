@@ -1,22 +1,27 @@
 
-import { useContext, useState } from "react";
+import { use, useContext, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { ThemeContext } from "../../context/ThemeContext";
 import { Menu, X } from "lucide-react";
+import { AuthContext } from "../../pages/Provider/AuthProvider";
 
-const Navbar = ({ user, handleLogout }) => {
+const Navbar = () => {
   const { darkMode, toggleTheme } = useContext(ThemeContext);
   const [isOpen, setIsOpen] = useState(false);
+  const { user, logOut } = use(AuthContext);
+  const handleLogout = () => {
+    logOut()
+  };
 
   const navLinks = (
     <>
-      <NavLink to="/" className={({ isActive }) => isActive ? "text-green-300" : ""}>Home</NavLink>
-      <NavLink to="/ExploreGardeners" className={({ isActive }) => isActive ? "text-green-300" : ""}>Explore Gardeners</NavLink>
-      <NavLink to="/BrowseTips" className={({ isActive }) => isActive ? "text-green-300" : ""}>Browse Tips</NavLink>
+      <NavLink to="/" className={({ isActive }) => isActive ? "text-red-800 lg:text-2xl font-medium" : ""}>Home</NavLink>
+      <NavLink to="/ExploreGardeners" className={({ isActive }) => isActive ? "text-red-800 lg:text-2xl font-medium" : ""}>Explore Gardeners</NavLink>
+      <NavLink to="/BrowseTips" className={({ isActive }) => isActive ? "text-red-800 lg:text-2xl font-medium" : ""}>Browse Tips</NavLink>
       {user && (
         <>
-          <NavLink to="/share-tip" className={({ isActive }) => isActive ? "text-green-300" : ""}>Share a Garden Tip</NavLink>
-          <NavLink to="/my-tips" className={({ isActive }) => isActive ? "text-green-300" : ""}>My Tips</NavLink>
+          <NavLink to="/share-tip" className={({ isActive }) => isActive ? "text-red-800 lg:text-2xl font-medium" : ""}>Share a Garden Tip</NavLink>
+          <NavLink to="/my-tips" className={({ isActive }) => isActive ? "text-red-800 lg:text-2xl font-medium" : ""}>My Tips</NavLink>
         </>
       )}
     </>
@@ -31,17 +36,16 @@ const Navbar = ({ user, handleLogout }) => {
         <nav className="hidden md:flex gap-6 items-center">
           {navLinks}
           <button onClick={toggleTheme}>{darkMode ? "☀️" : "🌙"}</button>
-          {!user ? (
-            <Link to="/login" className="bg-white text-green-700 px-4 py-1 rounded hover:bg-green-200 transition">Login/SignUp</Link>
-          ) : (
-            <div className="relative group cursor-pointer">
-              <img src={user.photoURL} className="w-9 h-9 rounded-full border-2" alt="user" />
-              <div className="absolute right-0 mt-2 bg-white text-black p-3 rounded shadow hidden group-hover:block z-50 text-sm min-w-[150px]">
-                <p className="mb-2 font-medium">{user.displayName}</p>
-                <button onClick={handleLogout} className="text-red-600 hover:underline">Logout</button>
-              </div>
+          <div className="avatar">
+            <div className="w-8 lg:w-10 rounded-full">
+              {
+                user ? <img src={user?.photoURL} /> : " "
+              }
             </div>
-          )}
+          </div>
+          {
+            user ? <button onClick={handleLogout} className='btn bg-red-800 hover:bg-green-800 text-base-100'>Logout</button> : <Link to='/auth/Login' className='btn bg-green-900 hover:bg-red-800 text-base-100'>Login</Link>
+          }
         </nav>
 
         {/* Mobile Menu Toggle */}
@@ -55,17 +59,17 @@ const Navbar = ({ user, handleLogout }) => {
         <div className="md:hidden mt-4 flex flex-col gap-3 text-sm">
           {navLinks}
           <button onClick={toggleTheme}>{darkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}</button>
-          {!user ? (
-            <Link to="/Login" className="bg-white text-green-700 px-3 py-1 rounded w-fit">Login/SignUp</Link>
-          ) : (
-            <div className="flex items-center gap-2">
-              <img src={user.photoURL} className="w-8 h-8 rounded-full" alt="user" />
-              <div>
-                <p className="text-white">{user.displayName}</p>
-                <button onClick={handleLogout} className="text-red-400 text-sm">Logout</button>
-              </div>
+          <div className="avatar">
+            <div className="w-8 lg:w-10 rounded-full">
+              {
+                user ? <img src={user?.photoURL} /> : " "
+              }
             </div>
-          )}
+          </div>
+          {
+            user ? <button onClick={handleLogout} className='btn bg-red-900 text-base-100'>Logout</button> : <Link to='/auth/Login' className='btn bg-green-800 text-base-100'>Login</Link>
+          }
+
         </div>
       )}
     </header>

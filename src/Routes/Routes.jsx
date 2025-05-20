@@ -10,6 +10,8 @@ import ExploreGardeners from '../pages/ExploreGardeners/ExploreGardeners';
 import BrowseTips from '../pages/BrowseTips/BrowseTips';
 import Login from '../pages/Login/Login';
 import Register from '../pages/Register/Register';
+import AuthLayout from '../pages/AuthLayout/AuthLayout';
+
 
 export const router = createBrowserRouter([
     {
@@ -33,12 +35,18 @@ export const router = createBrowserRouter([
         ]
     },
     {
-        path: "/Login",
-        Component: Login
-    },
-    {
-        path: "/Register",
-        Component: Register
+        path: "/auth",
+        element: <AuthLayout></AuthLayout>,
+        children: [
+            {
+                path: "/auth/Login",
+                element: <Login></Login>
+            },
+            {
+                path: "/auth/Register",
+                element: <Register></Register>
+            },
+        ]
     },
     {
         path: "*",

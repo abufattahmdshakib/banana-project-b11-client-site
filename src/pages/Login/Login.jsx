@@ -1,7 +1,6 @@
-import React, { useEffect } from 'react';
-import { use } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { AuthContext } from '../../Provider/AuthProvider';
+import { AuthContext } from '../Provider/AuthProvider';
 import { FcGoogle } from "react-icons/fc";
 import Swal from 'sweetalert2';
 import { FaEye } from "react-icons/fa";
@@ -9,11 +8,11 @@ import { useState } from 'react';
 import { FaEyeSlash } from "react-icons/fa";
 
 const Login = () => {
-    const { user, login, handleWithGoogle, resetPassword } = use(AuthContext);
+    const { user, login, handleWithGoogle, resetPassword } = useContext(AuthContext); // ✅ ঠিক করা হলো
     const navigate = useNavigate();
     const [showPass , setShowpass] = useState(false);
 
-    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z]).{8,}$/;
 
     useEffect(() => {
         if (user) {
@@ -120,7 +119,7 @@ const Login = () => {
                     <p className='mt-5 text-blue-950 font-bold'>
                         Don’t have an account?{" "}
                         <span className='text-red-600 font-medium hover:underline'>
-                            <Link to='/Register'>Register</Link>
+                            <Link to='/auth/Register'>Register</Link>
                         </span>
                     </p>
                 </div>
