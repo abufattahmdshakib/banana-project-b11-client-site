@@ -1,2 +1,18 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+
+body {
+  background-color: white;
+  color: black;
+}
+
+.dark body {
+  background-color: #121212;
+  color: white;
+}
+
+html.dark {
+  background-color: #121212;
+  color: white;
+}
