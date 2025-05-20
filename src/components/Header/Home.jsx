@@ -3,7 +3,7 @@ import BannerSlider from '../../pages/BannerSlider/BannerSlider';
 
 const Home = () => {
     return (
-        <div>
+        <div className='mx-auto'>
             <BannerSlider></BannerSlider>
         </div>
     );

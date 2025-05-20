@@ -11,8 +11,8 @@ const Navbar = ({ user, handleLogout }) => {
   const navLinks = (
     <>
       <NavLink to="/" className={({ isActive }) => isActive ? "text-green-300" : ""}>Home</NavLink>
-      <NavLink to="/explore-gardeners" className={({ isActive }) => isActive ? "text-green-300" : ""}>Explore Gardeners</NavLink>
-      <NavLink to="/browse-tips" className={({ isActive }) => isActive ? "text-green-300" : ""}>Browse Tips</NavLink>
+      <NavLink to="/ExploreGardeners" className={({ isActive }) => isActive ? "text-green-300" : ""}>Explore Gardeners</NavLink>
+      <NavLink to="/BrowseTips" className={({ isActive }) => isActive ? "text-green-300" : ""}>Browse Tips</NavLink>
       {user && (
         <>
           <NavLink to="/share-tip" className={({ isActive }) => isActive ? "text-green-300" : ""}>Share a Garden Tip</NavLink>
@@ -25,7 +25,7 @@ const Navbar = ({ user, handleLogout }) => {
   return (
     <header className="bg-green-700 text-white shadow-md px-4 py-3">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
-        <Link to="/" className="text-2xl font-bold">🌱 Banana</Link>
+        <Link to="/" className="text-3xl font-bold">🌱 Banana</Link>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex gap-6 items-center">
@@ -56,7 +56,7 @@ const Navbar = ({ user, handleLogout }) => {
           {navLinks}
           <button onClick={toggleTheme}>{darkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}</button>
           {!user ? (
-            <Link to="/login" className="bg-white text-green-700 px-3 py-1 rounded w-fit">Login/SignUp</Link>
+            <Link to="/Login" className="bg-white text-green-700 px-3 py-1 rounded w-fit">Login/SignUp</Link>
           ) : (
             <div className="flex items-center gap-2">
               <img src={user.photoURL} className="w-8 h-8 rounded-full" alt="user" />
