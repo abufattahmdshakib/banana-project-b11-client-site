@@ -79,7 +79,12 @@ const Register = () => {
                             <label className="label text-blue-950 font-bold">Password</label>
                             <div className='relative'>
                                 <input name='password' type={showPass ? "text" : "password"} className="input" placeholder="Enter your password" required />
-                                <button onClick={() => { setShowpass(!showPass) }} className='absolute top-[14px] right-6'>{showPass ? <FaEyeSlash /> : <FaEye />}</button>
+                                <button
+                                    type="button"
+                                    onClick={() => setShowpass(!showPass)}
+                                    className='absolute top-[14px] right-6'>
+                                    {showPass ? <FaEyeSlash /> : <FaEye />}
+                                </button>
                             </div>
                             <div className='mt-3'><input type="checkbox" className="checkbox checkbox-xs text-blue-950 font-bold" required /> <a className="link link-hover ml-1 text-blue-950 font-bold">Accept Term & Conditions</a></div>
                             <button type='submit' className="btn btn-neutral mt-4 bg-blue-950">Register</button>

@@ -8,9 +8,9 @@ import { useState } from 'react';
 import { FaEyeSlash } from "react-icons/fa";
 
 const Login = () => {
-    const { user, login, handleWithGoogle, resetPassword } = useContext(AuthContext); // ✅ ঠিক করা হলো
+    const { user, login, handleWithGoogle, resetPassword } = useContext(AuthContext); 
     const navigate = useNavigate();
-    const [showPass , setShowpass] = useState(false);
+    const [showPass, setShowpass] = useState(false);
 
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z]).{8,}$/;
 
@@ -91,7 +91,7 @@ const Login = () => {
 
     return (
         <div className="hero bg-base-100">
-          
+
             <div className="card bg-white w-full max-w-sm shrink-0 shadow-2xl">
                 <div className="card-body">
                     <h1 className='text-2xl font-bold text-center text-blue-950'>Login to Your Account</h1>
@@ -100,10 +100,15 @@ const Login = () => {
                             <label className="label text-blue-950 font-bold">Email Address</label>
                             <input name='email' type="email" className="input" placeholder="Enter your email address" required />
                             <label className="label text-blue-950 font-bold">Password</label>
-                           <div className='relative'>
-                           <input name='password' type={showPass ? "text" : "password" } className="input" placeholder="Enter your password" required />
-                           <button onClick={()=>{setShowpass(!showPass)}} className='absolute top-[14px] right-6'>{ showPass ? <FaEyeSlash /> : <FaEye />}</button>
-                           </div>
+                            <div className='relative'>
+                                <input name='password' type={showPass ? "text" : "password"} className="input" placeholder="Enter your password" required />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowpass(!showPass)}
+                                    className='absolute top-[14px] right-6'>
+                                    {showPass ? <FaEyeSlash /> : <FaEye />}
+                                </button>
+                            </div>
                             <div>
                                 <span onClick={handleForgotPassword} className="link link-hover text-blue-950 font-bold cursor-pointer">
                                     Forgot password?

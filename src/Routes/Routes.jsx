@@ -11,6 +11,9 @@ import BrowseTips from '../pages/BrowseTips/BrowseTips';
 import Login from '../pages/Login/Login';
 import Register from '../pages/Register/Register';
 import AuthLayout from '../pages/AuthLayout/AuthLayout';
+import EventsPage from '../pages/BannerSlider/EventsPage';
+import TipsPage from '../pages/BannerSlider/TipsPage ';
+import CompostingPage from '../pages/BannerSlider/CompostingPage ';
 
 
 export const router = createBrowserRouter([
@@ -32,6 +35,7 @@ export const router = createBrowserRouter([
                 path: "/BrowseTips",
                 Component: BrowseTips
             },
+
         ]
     },
     {
@@ -47,6 +51,18 @@ export const router = createBrowserRouter([
                 element: <Register></Register>
             },
         ]
+    },
+    {
+        path: "/events",
+        Component: EventsPage
+    },
+    {
+        path: "/tips",
+        Component: TipsPage
+    },
+    {
+        path: "/composting",
+        Component: CompostingPage
     },
     {
         path: "*",
