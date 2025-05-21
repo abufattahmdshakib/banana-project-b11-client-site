@@ -35,6 +35,18 @@ export const router = createBrowserRouter([
                 path: "/BrowseTips",
                 Component: BrowseTips
             },
+            {
+                path: "/events",
+                Component: EventsPage
+            },
+            {
+                path: "/tips",
+                Component: TipsPage
+            },
+            {
+                path: "/composting",
+                Component: CompostingPage
+            },
 
         ]
     },
@@ -52,18 +64,7 @@ export const router = createBrowserRouter([
             },
         ]
     },
-    {
-        path: "/events",
-        Component: EventsPage
-    },
-    {
-        path: "/tips",
-        Component: TipsPage
-    },
-    {
-        path: "/composting",
-        Component: CompostingPage
-    },
+
     {
         path: "*",
         element: <NotF></NotF>

@@ -1,11 +1,11 @@
 import React from 'react';
-import { Link } from 'react-router';
+
 
 const CompostingPage = () => {
   const emojis = ["🌱", "🍃", "🌿"];
 
   return (
-    <div className="relative overflow-hidden min-h-screen p-8 bg-green-100">
+    <div className="relative overflow-hidden min-h-screen p-8 mt-12 bg-green-100">
       {/* Floating drifting emojis background */}
       <div className="absolute inset-0 pointer-events-none z-0">
         {[...Array(60)].map((_, i) => (
@@ -72,12 +72,6 @@ const CompostingPage = () => {
             <li>After 6–8 weeks, dark, earthy-smelling compost will be ready</li>
           </ul>
         </section>
-
-        <div className="card-actions flex justify-center mt-6">
-          <Link to="/" className="text-2xl font-medium text-white border-2 rounded-xl py-2 px-8 bg-green-700 hover:bg-green-800 transition">
-            Go Back Home
-          </Link>
-        </div>
       </div>
     </div>
   );

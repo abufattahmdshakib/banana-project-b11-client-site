@@ -18,10 +18,7 @@ html.dark {
   color: white;
 }
 
-html,
-body {
-  overflow-x: hidden;
-}
+
 /* events page */
 @keyframes sprout {
   0%, 100% {

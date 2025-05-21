@@ -6,9 +6,7 @@ import Footer from '../components/Footer/Footer';
 const Root = () => {
     return (
         <div className='mx-auto'>
-            <div className='sticky top-0 z-10'>
-                <Navbar></Navbar>
-            </div>
+             <Navbar></Navbar>
             <Outlet></Outlet>
             <Footer></Footer>
         </div>
