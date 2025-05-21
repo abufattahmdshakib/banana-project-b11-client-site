@@ -6,8 +6,12 @@ import { AuthContext } from "../../pages/Provider/AuthProvider";
 
 const Navbar = () => {
   const { darkMode, toggleTheme } = useContext(ThemeContext);
+  const [userProfile, setUserProfile] = useState(false)
+
   const [isOpen, setIsOpen] = useState(false);
   const { user, logOut } = useContext(AuthContext);
+  console.log(user?.photoURL, "yurr7u4heyurjd");
+
   const handleLogout = () => {
     logOut();
   };
@@ -76,28 +80,29 @@ const Navbar = () => {
           {/* User Avatar with Tooltip Below */}
           <div className="relative group w-8 lg:w-10 rounded-full cursor-pointer">
             {user ? (
-              <>
+              <div className="relative">
                 <img
-                  src={user.photoURL}
+                  src={user?.photoURL}
                   alt="User Avatar"
-                  className="rounded-full"
+                  className="rounded-full w-8 lg:w-10 h-8 lg:h-10 object-cover"
+                  onClick={() => setUserProfile((prev) => !prev)}
                 />
-                <span className="absolute top-full mt-4 left-1/2 -translate-x-1/2 whitespace-nowrap bg-green-800 text-white text-xs rounded px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                {!userProfile && <span className="absolute top-full mt-4 -left-4 -translate-x-1/2 whitespace-nowrap bg-green-800 text-white text-xs rounded px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                   {user.displayName}
-                </span>
-              </>
+                </span>}
+                {userProfile && <button
+                  onClick={handleLogout}
+                  className="absolute top-10 -left-6 btn bg-red-800 hover:bg-green-800 text-base-100">
+                  Logout
+                </button>}
+              </div>
             ) : (
               " "
             )}
           </div>
 
           {user ? (
-            <button
-              onClick={handleLogout}
-              className="btn bg-red-800 hover:bg-green-800 text-base-100"
-            >
-              Logout
-            </button>
+            " "
           ) : (
             <Link
               to="/auth/Login"
@@ -116,24 +121,36 @@ const Navbar = () => {
 
       {/* Mobile Nav Menu */}
       {isOpen && (
-        <div className="md:hidden mt-4 flex flex-col gap-3 text-sm">
+        <div className="md:hidden  h-[360px] mt-4 flex flex-col gap-3 text-sm">
           {navLinks}
           <button onClick={toggleTheme}>
             {darkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}
           </button>
 
           {/* User Avatar with Tooltip Below */}
-          <div className="relative group w-8 lg:w-10 rounded-full cursor-pointer">
+          <div className="relative group w-48  lg:w-10 rounded-full cursor-pointer">
             {user ? (
               <>
                 <img
                   src={user.photoURL}
                   alt="User Avatar"
-                  className="rounded-full"
+                  className="rounded-full w-10"
+                  onClick={() => setUserProfile((prev) => !prev)}
                 />
-                <span className="absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap bg-green-800 text-white text-xs rounded px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                  {user.displayName}
-                </span>
+
+                {userProfile &&
+                  <div className="absolute top-10">
+                    <span className="mb-6">
+                      {user.displayName}
+                    </span>
+                    <button
+
+                      onClick={handleLogout}
+                      className="mt-2 btn bg-red-800 hover:bg-green-800 text-base-100">
+                      Logout
+                    </button>
+                  </div>
+                }
               </>
             ) : (
               " "
@@ -141,9 +158,7 @@ const Navbar = () => {
           </div>
 
           {user ? (
-            <button onClick={handleLogout} className="btn bg-red-900 text-base-100">
-              Logout
-            </button>
+            ''
           ) : (
             <Link to="/auth/Login" className="btn bg-green-800 text-base-100">
               Login

@@ -4,7 +4,7 @@ const floatingEmojis = ['🌼', '🧑‍🌾', '🌿', '🪴', '🌱', '🌻'];
 
 const EventsPage = () => {
     return (
-        <div className="relative overflow-hidden min-h-screen mt-12 p-8">
+        <div className="relative overflow-hidden  min-h-screen mt-12 p-8">
             {/* 🌼🧑‍🌾🌿🪴🌱🌻 Floating Emoji Background */}
             <div className="absolute inset-0 pointer-events-none z-0">
                 {[...Array(60)].map((_, i) => (
