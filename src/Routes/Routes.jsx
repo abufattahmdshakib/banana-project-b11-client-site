@@ -15,9 +15,11 @@ import EventsPage from '../pages/BannerSlider/EventsPage';
 import TipsPage from '../pages/BannerSlider/TipsPage ';
 import CompostingPage from '../pages/BannerSlider/CompostingPage ';
 import ShareGardenTip from '../components/ShareGarden/ShareGardenTip ';
-import ViewDetails from '../pages/BrowseTips/ViewDetails';
 import UpdateGardenTip from '../pages/BrowseTips/UpdateGardenTip';
 import MyTips from '../pages/MyTips/MyTips';
+import ActiveGardeners from '../pages/ActiveGardeners/ActiveGardeners';
+import ViewDetails from '../pages/BrowseTips/ViewDetails';
+
 
 
 
@@ -34,7 +36,13 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/ExploreGardeners",
+                loader: () => fetch('http://localhost:5000/users'),
                 Component: ExploreGardeners
+            },
+            {
+                path: "/ActiveGardeners",
+                // loader: () => fetch('http://localhost:5000/users'),
+                Component: ActiveGardeners
             },
             {
                 path: "/BrowseTips",
@@ -43,7 +51,6 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/MyTips",
-                // loader: () => fetch('http://localhost:5000/GardenTip'),
                 Component:MyTips,
             },
             {
@@ -63,7 +70,7 @@ export const router = createBrowserRouter([
                 Component: ShareGardenTip
             },
             {
-                path: "/GardenTip/:id",
+                path: "/BrowseTips/:id",
                 loader: ({ params }) => fetch(`http://localhost:5000/GardenTip/${params.id}`),
                 Component: ViewDetails
             },

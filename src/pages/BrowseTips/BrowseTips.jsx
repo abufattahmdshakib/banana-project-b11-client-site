@@ -12,7 +12,7 @@ const BrowseTips = () => {
         const timeout = setTimeout(() => {
             setGardenTipData(initialGardenTipData);
             setLoading(false);
-        }, 500);
+        }, 200);
         return () => clearTimeout(timeout);
     }
 }, [initialGardenTipData]);

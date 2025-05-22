@@ -75,7 +75,7 @@ const ShowGardenTip = ({
                             <td className='text-green-900 font-bold'>{category}</td>
                             <th>
                                 <div className="join join-vertical lg:grid lg:grid-cols-3 ">
-                                    <Link to={`/GardenTip/${_id}`}>
+                                    <Link to={`/BrowseTips/${_id}`}>
                                         <button className="btn  join-item lg:text-2xl bg-green-700 text-white "><BsEye /></button>
                                     </Link>
                                     {
