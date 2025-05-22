@@ -69,7 +69,7 @@ const AddShare = () => {
                 <input
                     type="submit"
                     className="mt-6 btn w-full bg-green-700 text-white hover:bg-green-800"
-                    value="Add Coffee"
+                    value="Add Garden Tip"
                 />
             </form>
         </div>
