@@ -1,9 +1,41 @@
 import React from 'react';
+import Swal from 'sweetalert2';
 
 const AddShare = () => {
+
+    const handleShareGardenTip = async (e) => {
+        e.preventDefault();
+
+        const form = e.target;
+        const formData = new FormData(form);
+        const newGardenTip = Object.fromEntries(formData.entries());
+
+        const response = await fetch('http://localhost:5000/GardenTip', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(newGardenTip)
+        });
+
+
+        const data = await response.json();
+        console.log("After adding Garden Tip to DB:", data);
+
+        form.reset();
+        Swal.fire({
+            position: "top-center",
+            icon: "success",
+            title: "Garden Tip added successfully!",
+            showConfirmButton: false,
+            timer: 1500
+        });
+    };
+
+
     return (
         <div className='lg:w-10/12 bg-green-100 mx-auto lg:p-5 rounded-xl px-2'>
-            <form className=''>
+            <form onSubmit={handleShareGardenTip}>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
                     <div>
                         <label className="block mb-1 text-green-800 font-medium">Name</label>
