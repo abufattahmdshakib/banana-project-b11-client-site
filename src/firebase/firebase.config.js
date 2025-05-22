@@ -7,17 +7,17 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-    apiKey: "AIzaSyBYvDtKSfid9JN1eUKH2CNc5U_xAXmIzu8",
-    authDomain: "my-banana-project-502ab.firebaseapp.com",
-    projectId: "my-banana-project-502ab",
-    storageBucket: "my-banana-project-502ab.firebasestorage.app",
-    messagingSenderId: "853858391212",
-    appId: "1:853858391212:web:c66bb6999fae476270bb09"
+    apiKey: import.meta.env.VITE_SOME_KEY_apiKey,
+    authDomain: import.meta.env.VITE_SOME_KEY_authDomain,
+    projectId: import.meta.env.VITE_SOME_KEY_projectId,
+    storageBucket: import.meta.env.VITE_SOME_KEY_storageBucket,
+    messagingSenderId: import.meta.env.VITE_SOME_KEY_messagingSenderId,
+    appId: import.meta.env.VITE_SOME_KEY_appId
 };
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
 // Initialize Firebase Authentication and get a reference to the service
- export const auth = getAuth(app);
- export default app;
+export const auth = getAuth(app);
+export default app;

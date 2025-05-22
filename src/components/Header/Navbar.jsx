@@ -10,7 +10,7 @@ const Navbar = () => {
 
   const [isOpen, setIsOpen] = useState(false);
   const { user, logOut } = useContext(AuthContext);
-  console.log(user?.photoURL, "yurr7u4heyurjd");
+  
 
   const handleLogout = () => {
     logOut();
@@ -45,7 +45,7 @@ const Navbar = () => {
       {user && (
         <>
           <NavLink
-            to="/share-tip"
+            to="/ShareGarden"
             className={({ isActive }) =>
               isActive ? "text-red-800 lg:text-2xl font-medium" : ""
             }

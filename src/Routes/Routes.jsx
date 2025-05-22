@@ -14,6 +14,7 @@ import AuthLayout from '../pages/AuthLayout/AuthLayout';
 import EventsPage from '../pages/BannerSlider/EventsPage';
 import TipsPage from '../pages/BannerSlider/TipsPage ';
 import CompostingPage from '../pages/BannerSlider/CompostingPage ';
+import ShareGardenTip from '../components/ShareGarden/ShareGardenTip ';
 
 
 export const router = createBrowserRouter([
@@ -47,6 +48,10 @@ export const router = createBrowserRouter([
                 path: "/composting",
                 Component: CompostingPage
             },
+            {
+                path:"/ShareGarden",
+                Component:ShareGardenTip
+            }
 
         ]
     },
