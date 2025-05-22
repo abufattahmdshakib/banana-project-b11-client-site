@@ -2,12 +2,12 @@ import React from 'react';
 
 const ExploerGardenerCard = ({ gardener }) => {
     return (
-      <div className="bg-green-800 shadow-md rounded-2xl p-4 w-full max-w-2xl mx-auto hover:shadow-lg transition text-white flex flex-col md:flex-row items-center gap-6">
+      <div className="bg-green-800 shadow-md rounded-2xl my-12 p-4 w-full max-w-2xl mx-auto hover:shadow-lg transition text-white flex flex-col md:flex-row items-center gap-6">
     {/* Gardener Image */}
     <img
         src={gardener.image}
         alt={gardener.gardenersName}
-        className="w-full md:w-1/3 h-52 object-cover rounded-xl"
+        className="w-full md:w-1/3 lg:w-72 lg:h-72 h-52 object-cover rounded-xl"
     />
 
     {/* Gardener Info */}
@@ -22,7 +22,7 @@ const ExploerGardenerCard = ({ gardener }) => {
                 {gardener.status}
             </span>
         </p>
-        <p><span className="font-semibold">Experience:</span> {gardener.experiences}</p>
+        <p><span className="font-semibold">Experience:</span>🪴 {gardener.experiences}</p>
         <p><span className="font-semibold">Total Shared Tips:</span> 🌱 {gardener.totalSharedTips}</p>
     </div>
 </div>
