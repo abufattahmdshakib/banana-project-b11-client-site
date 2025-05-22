@@ -17,6 +17,7 @@ import CompostingPage from '../pages/BannerSlider/CompostingPage ';
 import ShareGardenTip from '../components/ShareGarden/ShareGardenTip ';
 import ViewDetails from '../pages/BrowseTips/ViewDetails';
 import UpdateGardenTip from '../pages/BrowseTips/UpdateGardenTip';
+import MyTips from '../pages/MyTips/MyTips';
 
 
 
@@ -39,6 +40,11 @@ export const router = createBrowserRouter([
                 path: "/BrowseTips",
                 loader: () => fetch('http://localhost:5000/GardenTip'),
                 Component: BrowseTips,
+            },
+            {
+                path: "/MyTips",
+                // loader: () => fetch('http://localhost:5000/GardenTip'),
+                Component:MyTips,
             },
             {
                 path: "/events",

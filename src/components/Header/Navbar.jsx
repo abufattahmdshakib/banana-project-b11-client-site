@@ -53,7 +53,7 @@ const Navbar = () => {
             Share a Garden Tip
           </NavLink>
           <NavLink
-            to="/my-tips"
+            to="/MyTips"
             className={({ isActive }) =>
               isActive ? "text-red-800 lg:text-2xl font-medium" : ""
             }

@@ -5,7 +5,10 @@ import { CiEdit } from 'react-icons/ci';
 import { Link } from 'react-router';
 import Swal from 'sweetalert2';
 
-const ShowGardenTip = ({ graden, gradenTipData, setgradenTipData }) => {
+const ShowGardenTip = ({
+    graden, gradenTipData, setgradenTipData,
+    hasEdit = false, hasDelete = false
+}) => {
     const { _id, imageUrl, name, category } = graden;
 
     const handleDelete = (_id) => {
@@ -71,14 +74,22 @@ const ShowGardenTip = ({ graden, gradenTipData, setgradenTipData }) => {
                             <td className='text-green-800 text-xl font-bold'>{name}</td>
                             <td className='text-green-900 font-bold'>{category}</td>
                             <th>
-                                <div className="join join-vertical lg:join-item">
+                                <div className="join join-vertical lg:grid lg:grid-cols-3 ">
                                     <Link to={`/GardenTip/${_id}`}>
-                                        <button className="btn join-item lg:text-2xl bg-green-700 text-white"><BsEye /></button>
+                                        <button className="btn  join-item lg:text-2xl bg-green-700 text-white "><BsEye /></button>
                                     </Link>
-                                    <Link to={`/UpdateGardenTip/${_id}`}>
-                                        <button className="btn join-item lg:text-2xl bg-green-800 text-white"><CiEdit /></button>
-                                    </Link>
-                                    <button onClick={() => handleDelete(_id)} className="btn join-item bg-red-700 lg:text-2xl text-white"><AiTwotoneDelete /></button>
+                                    {
+                                        hasEdit &&
+                                        <Link to={`/UpdateGardenTip/${_id}`}>
+                                            <button className="btn join-item lg:text-2xl bg-green-800 text-white"><CiEdit /></button>
+                                        </Link>
+                                    }
+                                    {
+                                        hasDelete &&
+                                        <button onClick={() => handleDelete(_id)} className="btn join-item bg-red-700 lg:text-2xl text-white">
+                                            <AiTwotoneDelete />
+                                        </button>
+                                    }
                                 </div>
                             </th>
                         </tr>
