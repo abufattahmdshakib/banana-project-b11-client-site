@@ -7,7 +7,7 @@ const CompostingPage = () => {
   return (
     <div className="relative overflow-hidden min-h-screen mt-12 p-8">
       <Helmet>
-        <title>Banana | Composting Page</title>
+        <title>Banana Plant | Composting Page</title>
       </Helmet>
       {/* Floating Emoji Background */}
       <div className="absolute inset-0 pointer-events-none z-0">

@@ -26,7 +26,7 @@ const BrowseTips = () => {
     return (
         <div className="my-12">
             <Helmet>
-                <title>Banana | Browse Tips</title>
+                <title>Banana Plant | Browse Tips</title>
             </Helmet>
             {loading ? (
                 <div className="text-center py-16">

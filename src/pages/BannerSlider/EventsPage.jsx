@@ -7,7 +7,7 @@ const EventsPage = () => {
     return (
         <div className="relative overflow-hidden  min-h-screen mt-12 p-8">
             <Helmet>
-                <title>Banana | Events Page</title>
+                <title>Banana Plant | Events Page</title>
             </Helmet>
             {/* 🌼🧑‍🌾🌿🪴🌱🌻 Floating Emoji Background */}
             <div className="absolute inset-0 pointer-events-none z-0">

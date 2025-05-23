@@ -29,7 +29,7 @@ const MyTips = () => {
     return (
         <div>
             <Helmet>
-                <title>Banana | My Tips</title>
+                <title>Banana Plant | My Tips</title>
             </Helmet>
             {
                 loading ? (

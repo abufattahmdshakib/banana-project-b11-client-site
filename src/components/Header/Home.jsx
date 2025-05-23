@@ -11,7 +11,7 @@ const Home = () => {
     return (
         <div className='mx-auto'>
             <Helmet>
-                <title>Banana | Home</title>
+                <title>Banana Plant | Home</title>
             </Helmet>
             <BannerSlider></BannerSlider>
             <div className='mt-12 mb-8'>

@@ -21,7 +21,7 @@ const ExploreGardeners = () => {
     return (
         <div>
             <Helmet>
-                <title>Banana | Explore Gardeners</title>
+                <title>Banana Plant | Explore Gardeners</title>
             </Helmet>
             <h1 className="lg:text-5xl text-3xl font-bold text-green-800 mt-8 mb-4 text-center">🌿 Meet Inspiring Gardeners</h1>
             <p className="text-xl text-green-800 text-center max-w-3xl mx-auto">
