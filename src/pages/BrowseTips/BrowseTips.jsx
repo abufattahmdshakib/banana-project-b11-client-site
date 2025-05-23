@@ -19,7 +19,7 @@ const BrowseTips = () => {
 
 
     return (
-        <div className="my-12">
+        <div className="my-12 ">
             {
                 loading ? (
                     <div className="text-center py-16">

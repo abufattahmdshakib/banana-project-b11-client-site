@@ -55,14 +55,14 @@ const ShowGardenTip = ({
 
     return (
         <div>
-            <div className="overflow-x-auto mb-4 lg:w-10/12 mx-auto">
-                <table className="table">
+            <div className="overflow-x-hidden mb-4 lg:w-10/12 mx-auto">
+                <table className=" lg:table">
                     <tbody>
-                        <tr className='bg-green-200 flex justify-between items-center'>
+                        <tr className='bg-green-200 hover:lg:bg-green-300 flex justify-between items-center'>
                             <td>
                                 <div className="flex items-center gap-3">
                                     <div className="avatar">
-                                        <div className="mask mask-squircle h-12 w-12">
+                                        <div className="mask rounded-md pl-2 h-26 w-26">
                                             <img
                                                 src={imageUrl}
                                                 alt="Garden Tip"
@@ -71,12 +71,12 @@ const ShowGardenTip = ({
                                     </div>
                                 </div>
                             </td>
-                            <td className='text-green-800 text-xl font-bold'>{name}</td>
-                            <td className='text-green-900 font-bold'>{category}</td>
+                            <td className='text-green-800 mx-2 lg:mx-[0px] text-[14px] lg:w-72 lg:text-2xl font-bold'>{name}</td>
+                            <td className='text-green-900 mx-2 lg:mx-[0px] text-[12px] lg:text-lg lg:font-bold'>{category}</td>
                             <th>
-                                <div className="join join-vertical lg:grid lg:grid-cols-3 ">
+                                <div className=" pr-2 join join-vertical lg:grid">
                                     <Link to={`/BrowseTips/${_id}`}>
-                                        <button className="btn  join-item lg:text-2xl bg-green-700 text-white "><BsEye /></button>
+                                        <button className="btn join-item lg:text-2xl bg-green-700 text-white "><BsEye /></button>
                                     </Link>
                                     {
                                         hasEdit &&

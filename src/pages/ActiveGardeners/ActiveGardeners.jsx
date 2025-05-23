@@ -34,13 +34,13 @@ const ActiveGardeners = () => {
 
     return (
         <div className="max-w-6xl mx-auto p-6">
-            <h1 className="text-4xl font-bold text-green-800 mb-8 text-center">🌿 Active Gardeners</h1>
+            <h1 className="text-4xl font-bold text-green-800 mb-18 text-center">🌿 Active Gardeners</h1>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {activeGardeners.map((gardener, index) => (
                     <div
                         key={index}
-                        className="bg-green-600 shadow-md rounded-2xl p-4 text-white flex flex-col md:flex-row items-center gap-6"
+                        className="bg-green-700 hover:bg-green-800 shadow-md rounded-2xl p-4 text-white flex flex-col md:flex-row items-center gap-6"
                     >
                         <img
                             src={gardener.image}

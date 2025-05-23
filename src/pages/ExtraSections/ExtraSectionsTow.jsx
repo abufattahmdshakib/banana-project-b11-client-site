@@ -32,11 +32,11 @@ const stats = [
 export default function ExtraSectionsTow() {
     return (
 
-        <div>
+        <div className="px-2 bg-green-100 lg:p-5">
             {/* Section Header */}
-            <div className="text-center mb-12 mt-6">
-                <h2 className="text-4xl lg:text-4xl font-bold text-green-800">🌱 Community Achievements</h2>
-                <p className="text-green-700 text-xl mt-2">Take a quick look at the inspiring statistics of our gardeners</p>
+            <div className="text-center  mb-12 rounded-xl lg:w-6/12 mx-auto py-2 bg-green-700 mt-6">
+                <h2 className="text-3xl lg:text-4xl font-bold text-white">🌱 Community Achievements</h2>
+                <p className="text-white text-xl mt-2">Take a quick look at the inspiring statistics of our gardeners</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2  md:grid-cols-4 gap-4  mb-12 lg:container lg:mx-auto">
                 {stats.map((stat, index) => (

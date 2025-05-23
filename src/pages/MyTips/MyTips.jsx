@@ -36,7 +36,7 @@ const MyTips = () => {
                     <>
                         <div className='my-12'>
                             <div>
-                                <h1 className="text-4xl text-center font-bold text-green-800 mb-2">🌿 Shared Garden Tips</h1>
+                                <h1 className="text-4xl text-center font-bold text-green-800 mb-2">🌿 My Garden Tips</h1>
                                 <p className="text-green-700 text-center mb-6">
                                     Browse helpful gardening tips shared by our community! These ideas come from real gardeners with real experiences.
                                 </p>
@@ -46,7 +46,9 @@ const MyTips = () => {
                                     <thead >
                                         <tr className='font-bold lg:text-xl text-green-800'>
                                             <th>Photo</th>
+                                             <th></th>
                                             <th>Name</th>
+                                            <th></th>
                                             <th>Category</th>
                                             <th></th>
                                         </tr>

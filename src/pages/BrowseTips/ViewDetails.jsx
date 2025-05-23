@@ -9,7 +9,7 @@ const ViewDetails = () => {
     return (
             <div className="min-h-screen flex items-center justify-center bg-green-100 px-4 py-10">
                 <div className="max-w-2xl w-full bg-white shadow-xl rounded-2xl overflow-hidden">
-                    <img src={imageUrl} alt={name} className="w-full h-64 object-cover" />
+                    <img src={imageUrl} alt={name} className="w-full h-64 lg:h-96 object-fill" />
                     <div className="p-6 space-y-4 text-green-800">
                         <h2 className="text-3xl font-extrabold">{name}</h2>
                         <p><span className="font-semibold">Category:</span> {category}</p>
