@@ -7,7 +7,7 @@ import { Link } from "react-router";
 const Footer = () => {
     return (
         <footer className="bg-green-800 text-white py-10 px-6 mt-12">
-            <Link to="/" className="text-4xl mb-12 flex justify-center font-bold">🌱 Banana</Link>
+            <Link to="/" className="text-4xl mb-12 flex justify-center font-bold">🌱 Banana Plant</Link>
             <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
                 {/* Branding */}
                 <div className="text-white">

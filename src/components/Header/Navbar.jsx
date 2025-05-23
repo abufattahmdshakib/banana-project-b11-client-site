@@ -69,7 +69,7 @@ const Navbar = () => {
     <header className="sticky top-0 z-50 bg-green-700 text-white shadow-md px-4 py-3">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         <Link to="/" className="text-3xl font-bold">
-          🌱 Banana
+          🌱 Banana Plant
         </Link>
 
         {/* Desktop Nav */}
