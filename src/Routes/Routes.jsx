@@ -37,7 +37,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/ExploreGardeners",
-                loader: () => fetch('https://banana-server-side.vercel.app/allusers'),
+                loader: () => fetch('https://banana-server-side.vercel.app/users'),
                 Component: ExploreGardeners
             },
             {
