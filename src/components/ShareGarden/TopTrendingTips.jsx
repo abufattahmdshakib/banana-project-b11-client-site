@@ -5,7 +5,7 @@ const TopTrendingTips = () => {
     const [tips, setTips] = useState([]);
 
     useEffect(() => {
-        fetch('http://localhost:5000/topTrendingTips')
+        fetch('https://banana-server-side.vercel.app/topTrendingTips')
             .then(res => res.json())
             .then(data => setTips(data))
             .catch(error => console.error('Error fetching top tips:', error));

@@ -14,7 +14,7 @@ const AddShare = () => {
         const formData = new FormData(form);
         const newGardenTip = Object.fromEntries(formData.entries());
 
-        const response = await fetch('http://localhost:5000/GardenTip', {
+        const response = await fetch('https://banana-server-side.vercel.app/GardenTip', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

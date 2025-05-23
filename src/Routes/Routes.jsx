@@ -37,17 +37,16 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/ExploreGardeners",
-                loader: () => fetch('http://localhost:5000/users'),
+                loader: () => fetch('https://banana-server-side.vercel.app/users'),
                 Component: ExploreGardeners
             },
             {
                 path: "/ActiveGardeners",
-                // loader: () => fetch('http://localhost:5000/users'),
                 Component: ActiveGardeners
             },
             {
                 path: "/BrowseTips",
-                loader: () => fetch('http://localhost:5000/GardenTip'),
+                loader: () => fetch('https://banana-server-side.vercel.app/GardenTip'),
                 Component: BrowseTips,
             },
             {
@@ -72,7 +71,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/BrowseTips/:id",
-                loader: ({ params }) => fetch(`http://localhost:5000/GardenTip/${params.id}`),
+                loader: ({ params }) => fetch(`https://banana-server-side.vercel.app/GardenTip/${params.id}`),
                 element: (
                     <PrivateRoute>
                         <ViewDetails />
@@ -81,7 +80,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/UpdateGardenTip/:id",
-                loader: ({ params }) => fetch(`http://localhost:5000/GardenTip/${params.id}`),
+                loader: ({ params }) => fetch(`https://banana-server-side.vercel.app/GardenTip/${params.id}`),
                 Component: UpdateGardenTip
             }
 

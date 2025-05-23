@@ -19,7 +19,7 @@ const UpdateGardenTip = () => {
         const formData = new FormData(form);
         const updatedTip = Object.fromEntries(formData.entries());
 
-        const response = await fetch(`http://localhost:5000/GardenTip/${_id}`, {
+        const response = await fetch(`https://banana-server-side.vercel.app/GardenTip/${_id}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json'

@@ -30,7 +30,7 @@ const ShowGardenTip = ({
         }).then(async (result) => {
             if (result.isConfirmed) {
                 try {
-                    const res = await fetch(`http://localhost:5000/GardenTip/${_id}`, {
+                    const res = await fetch(`https://banana-server-side.vercel.app/GardenTip/${_id}`, {
                         method: "DELETE",
                     });
                     const data = await res.json();
@@ -53,7 +53,7 @@ const ShowGardenTip = ({
         setLoadingLike(true);
 
         try {
-            const res = await fetch(`http://localhost:5000/GardenTip/like/${_id}`, {
+            const res = await fetch(`https://banana-server-side.vercel.app/GardenTip/like/${_id}`, {
                 method: "PATCH",
             });
             const data = await res.json();

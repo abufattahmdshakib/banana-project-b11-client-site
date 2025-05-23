@@ -13,7 +13,7 @@ const MyTips = () => {
             if (!user?.email) return;
 
             try {
-                const res = await fetch(`http://localhost:5000/myTips/${user.email}`);
+                const res = await fetch(`https://banana-server-side.vercel.app/myTips/${user.email}`);
                 const data = await res.json();
                 setGardenTipData(data);
             } catch (error) {
