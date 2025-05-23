@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
+
 
 const ActiveGardeners = () => {
     const [activeGardeners, setActiveGardeners] = useState([]);
@@ -35,9 +35,6 @@ const ActiveGardeners = () => {
 
     return (
         <div className="max-w-6xl mx-auto p-6">
-            <Helmet>
-                <title>Banana | Active Gardeners</title>
-            </Helmet>
             <h1 className="text-4xl font-bold text-green-800 mb-18 text-center">🌿 Active Gardeners</h1>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
