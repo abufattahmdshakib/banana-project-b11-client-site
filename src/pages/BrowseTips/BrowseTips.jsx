@@ -77,7 +77,7 @@ const BrowseTips = () => {
                             </div>
                         ) : (
                             <div className="w-full mx-auto space-y-6">
-                                {filteredTips.map(garden => (
+                                { filteredTips?.length > 0 && filteredTips.map(garden => (
                                     <ShowGardenTip
                                         key={garden._id}
                                         gradenTipData={gardenTipData}

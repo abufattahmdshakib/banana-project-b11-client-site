@@ -37,7 +37,7 @@ const ExploreGardeners = () => {
                     <>
                         <div className='grid lg:grid-cols-2 gap-x-10 px-2 grid-cols-1 lg:w-11/12 mx-auto '>
                             {
-                                ExploreGardenTipData.map(gardener => <ExploerGardenerCard key={gardener._id} gardener={gardener}>
+                              ExploreGardenTipData?.length > 0 &&  ExploreGardenTipData.map(gardener => <ExploerGardenerCard key={gardener._id} gardener={gardener}>
                                 </ExploerGardenerCard>)
                             }
                         </div>
