@@ -1,7 +1,7 @@
 # Project Name :  🍌 Banana – A Gardening Community & Resource Hub
 
 ## 🌐 Live Site  
-[https://banana.vercel.app](https://banana.vercel.app)
+(https://my-banana-project-502ab.web.app)
 
 ---
 
