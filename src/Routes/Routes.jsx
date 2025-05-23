@@ -19,6 +19,7 @@ import UpdateGardenTip from '../pages/BrowseTips/UpdateGardenTip';
 import MyTips from '../pages/MyTips/MyTips';
 import ActiveGardeners from '../pages/ActiveGardeners/ActiveGardeners';
 import ViewDetails from '../pages/BrowseTips/ViewDetails';
+import PrivateRoute from '../components/PrivateRoute';
 
 
 
@@ -51,7 +52,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: "/MyTips",
-                Component:MyTips,
+                Component: MyTips,
             },
             {
                 path: "/events",
@@ -72,7 +73,11 @@ export const router = createBrowserRouter([
             {
                 path: "/BrowseTips/:id",
                 loader: ({ params }) => fetch(`http://localhost:5000/GardenTip/${params.id}`),
-                Component: ViewDetails
+                element: (
+                    <PrivateRoute>
+                        <ViewDetails />
+                    </PrivateRoute>
+                ),
             },
             {
                 path: "/UpdateGardenTip/:id",
