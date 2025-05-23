@@ -107,8 +107,8 @@ const AddShare = () => {
                         <label className="block mb-1 text-green-800 font-medium">Availability</label>
                         <select name="availability" required className="select select-bordered w-full text-green-800">
                             <option value="">Select Availability</option>
-                            <option>Public</option>
-                            <option>Privet</option>
+                            <option value={'Public'}>Public</option>
+                            <option value={'Private'}>Private</option>
                         </select>
                     </div>
 
