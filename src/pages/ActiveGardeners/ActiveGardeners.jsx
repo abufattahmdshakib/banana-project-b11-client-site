@@ -7,7 +7,7 @@ const ActiveGardeners = () => {
 
     useEffect(() => {
         const start = Date.now();
-        fetch('https://banana-server-side.vercel.app/users')
+        fetch('https://banana-server-side.vercel.app/allusers')
             .then(res => res.json())
             .then(data => {
                 const filtered = data.filter(gardener => gardener.status === 'Active');
