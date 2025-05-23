@@ -2,6 +2,7 @@ import React, { useContext } from 'react';
 import Swal from 'sweetalert2';
 import { AuthContext } from "../../pages/Provider/AuthProvider";
 import { useNavigate } from 'react-router';
+import { Helmet } from 'react-helmet-async';
 
 const AddShare = () => {
     const { user } = useContext(AuthContext);
@@ -35,6 +36,9 @@ const AddShare = () => {
 
     return (
         <div className='lg:w-10/12 bg-green-100 mx-auto lg:p-5 rounded-xl px-2'>
+            <Helmet>
+                <title>Banana | Share a Garden Tip</title>
+            </Helmet>
             <form onSubmit={handleShareGardenTip}>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
 

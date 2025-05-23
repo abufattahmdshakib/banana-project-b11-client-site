@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { FaEyeSlash } from "react-icons/fa";
 import { FaEye } from "react-icons/fa";
 import { updateProfile } from "firebase/auth";
+import { Helmet } from 'react-helmet-async';
 
 const Register = () => {
     const { createUser, setUser } = use(AuthContext)
@@ -65,6 +66,9 @@ const Register = () => {
     };
     return (
         <div className="hero bg-base-100">
+            <Helmet>
+                <title>Banana | Register</title>
+            </Helmet>
             <div className="card bg-white w-full max-w-sm shrink-0 shadow-2xl">
                 <div className="card-body">
                     <h1 className='text-2xl text-blue-950 font-bold text-center'>Register your account</h1>

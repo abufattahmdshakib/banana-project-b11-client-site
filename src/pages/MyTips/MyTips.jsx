@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 import ShowGardenTip from '../BrowseTips/ShowGardenTip';
 import { AuthContext } from '../Provider/AuthProvider';
+import { Helmet } from 'react-helmet-async';
 
 const MyTips = () => {
     const [gardenTipData, setGardenTipData] = useState([]);
@@ -27,6 +28,9 @@ const MyTips = () => {
 
     return (
         <div>
+            <Helmet>
+                <title>Banana | My Tips</title>
+            </Helmet>
             {
                 loading ? (
                     <div className="text-center py-16">
@@ -46,9 +50,8 @@ const MyTips = () => {
                                     <thead >
                                         <tr className='font-bold lg:text-xl text-green-800'>
                                             <th>Photo</th>
-                                             <th></th>
-                                            <th>Name</th>
                                             <th></th>
+                                            <th>Name</th>
                                             <th>Category</th>
                                             <th></th>
                                         </tr>

@@ -1,10 +1,14 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 
 const floatingEmojis = ['🌿', '🪴', '🌱', '🍃', '🌾'];
 
 const CompostingPage = () => {
   return (
     <div className="relative overflow-hidden min-h-screen mt-12 p-8">
+      <Helmet>
+        <title>Banana | Composting Page</title>
+      </Helmet>
       {/* Floating Emoji Background */}
       <div className="absolute inset-0 pointer-events-none z-0">
         {[...Array(60)].map((_, i) => (
@@ -27,7 +31,7 @@ const CompostingPage = () => {
       {/* Background image and main content */}
       <div
         className="p-8 bg-cover bg-center min-h-screen relative z-10"
-        style={{ backgroundImage: "url('/images/compost-bg.jpg')" }} 
+        style={{ backgroundImage: "url('/images/compost-bg.jpg')" }}
       >
         <div className="max-w-4xl mx-auto bg-green-50 bg-opacity-90 p-8 rounded-lg shadow-lg">
           <h1 className="text-4xl font-bold mb-6 text-green-900 text-center">Composting Guide</h1>

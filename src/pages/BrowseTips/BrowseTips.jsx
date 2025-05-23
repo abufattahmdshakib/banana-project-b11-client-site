@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import ShowGardenTip from './ShowGardenTip';
 import { useLoaderData } from 'react-router';
+import { Helmet } from 'react-helmet-async';
 
 const BrowseTips = () => {
     const initialGardenTipData = useLoaderData();
@@ -24,6 +25,9 @@ const BrowseTips = () => {
 
     return (
         <div className="my-12">
+            <Helmet>
+                <title>Banana | Browse Tips</title>
+            </Helmet>
             {loading ? (
                 <div className="text-center py-16">
                     <span className="loading loading-spinner loading-xl"></span>
@@ -60,7 +64,6 @@ const BrowseTips = () => {
                                     <th></th>
                                     <th>Photo</th>
                                     <th>Name</th>
-                                    <th></th>
                                     <th>Category</th>
                                     <th></th>
                                 </tr>

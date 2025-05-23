@@ -6,9 +6,10 @@ import Swal from 'sweetalert2';
 import { FaEye } from "react-icons/fa";
 import { useState } from 'react';
 import { FaEyeSlash } from "react-icons/fa";
+import { Helmet } from 'react-helmet-async';
 
 const Login = () => {
-    const { user, login, handleWithGoogle, resetPassword } = useContext(AuthContext); 
+    const { user, login, handleWithGoogle, resetPassword } = useContext(AuthContext);
     const navigate = useNavigate();
     const [showPass, setShowpass] = useState(false);
 
@@ -91,6 +92,9 @@ const Login = () => {
 
     return (
         <div className="hero bg-base-100">
+            <Helmet>
+                <title>Banana | Login</title>
+            </Helmet>
 
             <div className="card bg-white w-full max-w-sm shrink-0 shadow-2xl">
                 <div className="card-body">
